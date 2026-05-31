@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>小小东 · AI趣味特征测试</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8378956189153728"
+         crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="xxd-app">
+        <!-- 头部 -->
+        <header class="xxd-header">
+            <div class="xxd-logo">
+                <span class="xxd-logo-icon">✨</span>
+                <h1>小小东 · AI洞察</h1>
+            </div>
+            <div class="xxd-quota-badge" id="quota-display">
+                <span class="xxd-quota-dot"></span>
+                <span id="quota-text">检查中...</span>
+            </div>
+        </header>
+
+        <!-- 主内容区 -->
+        <main class="xxd-main">
+            <div class="xxd-hero">
+                <h2>探索你的隐性天赋</h2>
+                <p>融合传统智慧与现代AI科技的趣味特征分析</p>
+            </div>
+
+            <div class="xxd-products">
+                <!-- 产品一：掌纹密码 -->
+                <a href="palm-reading/index.html" class="xxd-card xxd-card-palm">
+                    <div class="xxd-card-bg"></div>
+                    <div class="xxd-card-content">
+                        <div class="xxd-card-header">
+                            <span class="xxd-tag">HOT 🔥</span>
+                            <h3>🖐️ 掌纹密码</h3>
+                        </div>
+                        <p class="xxd-card-desc">赛博手相洞察，拍一拍手掌，AI秒读你的隐藏天赋与特质。</p>
+                        <div class="xxd-card-footer">
+                            <span class="xxd-status" id="palm-status">免费体验 1 次</span>
+                            <span class="xxd-btn">开始测试 &rarr;</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- 产品二：面相洞察 -->
+                <a href="face-reading/index.html" class="xxd-card xxd-card-face">
+                    <div class="xxd-card-bg"></div>
+                    <div class="xxd-card-content">
+                        <div class="xxd-card-header">
+                            <span class="xxd-tag xxd-tag-blue">NEW ✨</span>
+                            <h3>🧿 面相洞察</h3>
+                        </div>
+                        <p class="xxd-card-desc">五官十二宫扫描，结合中医望诊理念，生成你的专属面相分析报告。</p>
+                        <div class="xxd-card-footer">
+                            <span class="xxd-status" id="face-status">免费体验 1 次</span>
+                            <span class="xxd-btn xxd-btn-blue">开始测试 &rarr;</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- 免责声明 -->
+            <div class="xxd-disclaimer">
+                <p>⚠️ 声明：本服务仅供娱乐与心理趣味测试，不提供任何医疗、寿命、投资及生育保证。请相信科学，理性参考。</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- 引入共享模块 -->
+    <script src="shared/quota.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 处理邀请逻辑
+            const shareMgr = {
+                checkInviteSource: function() {
+                    const params = new URLSearchParams(window.location.search);
+                    return params.get('inv');
+                },
+                recordInvite: function(inviterCode) {
+                    if (!inviterCode) return;
+                    let data = {};
+                    try {
+                        const raw = localStorage.getItem('xxd_share_data');
+                        if (raw) data = JSON.parse(raw);
+                    } catch (e) {}
+                    
+                    if (!data.invitedBy) {
+                        data.invitedBy = inviterCode;
+                        localStorage.setItem('xxd_share_data', JSON.stringify(data));
+                        
+                        // 给邀请者增加一次免费次数 (模拟逻辑，实际应由服务端校验)
+                        // 这里我们仅记录本地状态
+                    }
+                }
+            };
+
+            const inviter = shareMgr.checkInviteSource();
+            if (inviter) {
+                shareMgr.recordInvite(inviter);
+            }
+
+            // 更新额度显示
+            if (typeof QuotaManager !== 'undefined') {
+                const palmQuota = QuotaManager.checkQuota('palm');
+                const faceQuota = QuotaManager.checkQuota('face');
+
+                const palmStatus = document.getElementById('palm-status');
+                if (palmQuota.hasFree) {
+                    palmStatus.textContent = `今日可用 ${palmQuota.remaining} 次`;
+                    palmStatus.className = 'xxd-status xxd-status-active';
+                } else {
+                    palmStatus.textContent = `需看广告或分享解锁`;
+                    palmStatus.className = 'xxd-status xxd-status-empty';
+                }
+
+                const faceStatus = document.getElementById('face-status');
+                if (faceQuota.hasFree) {
+                    faceStatus.textContent = `今日可用 ${faceQuota.remaining} 次`;
+                    faceStatus.className = 'xxd-status xxd-status-active';
+                } else {
+                    faceStatus.textContent = `需看广告或分享解锁`;
+                    faceStatus.className = 'xxd-status xxd-status-empty';
+                }
+
+                const quotaText = document.getElementById('quota-text');
+                const totalRemaining = palmQuota.remaining + faceQuota.remaining;
+                if (totalRemaining > 0) {
+                    quotaText.textContent = `今日剩 ${totalRemaining} 次免费`;
+                    document.getElementById('quota-display').classList.add('active');
+                } else {
+                    quotaText.textContent = `通过任务解锁次数`;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

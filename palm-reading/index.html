@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>掌纹密码 - 赛博洞察</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8378956189153728"
+         crossorigin="anonymous"></script>
+
+    <script src="../shared/quota.js"></script>
+    <script src="../shared/ad.js"></script>
+    <script src="../shared/share.js"></script>
+</head>
+<body>
+    <div class="xxd-app" id="app-container">
+        
+        <!-- 第一屏：上传与提问 -->
+        <section class="xxd-screen active" id="screen-input">
+            <header class="xxd-header">
+                <a href="../index.html" class="xxd-back-btn">&larr; 返回</a>
+                <h2>掌纹密码</h2>
+            </header>
+
+            <div class="xxd-upload-area" id="upload-area">
+                <input type="file" id="image-input" accept="image/*" hidden>
+                <div class="xxd-upload-placeholder" id="upload-placeholder">
+                    <span class="xxd-icon">📸</span>
+                    <p>拍摄或上传你的手掌照片</p>
+                    <span class="xxd-subtext">AI自动识别掌纹特征</span>
+                </div>
+                <img id="preview-image" style="display: none;">
+                <div class="xxd-scan-line" id="scan-line"></div>
+            </div>
+
+            <div class="xxd-question-area">
+                <h3>你想问什么？</h3>
+                <div class="xxd-quick-questions">
+                    <button class="xxd-q-btn">我适合什么副业？</button>
+                    <button class="xxd-q-btn">我的财运怎么样？</button>
+                    <button class="xxd-q-btn">我的姻缘什么时候到？</button>
+                    <button class="xxd-q-btn">我今年的整体运势如何？</button>
+                </div>
+                <div class="xxd-input-group">
+                    <input type="text" id="custom-question" placeholder="或者输入你的具体问题...">
+                </div>
+            </div>
+
+            <div class="xxd-action-area">
+                <button id="btn-analyze" class="xxd-main-btn" disabled>开始AI解析</button>
+                <p class="xxd-quota-tip" id="quota-tip">检查可用次数中...</p>
+            </div>
+        </section>
+
+        <!-- 第二屏：分析加载中 -->
+        <section class="xxd-screen" id="screen-loading">
+            <div class="xxd-loading-container">
+                <div class="xxd-loading-spinner"></div>
+                <h3>AI 正在解析掌纹密码</h3>
+                <p id="loading-text">正在提取生命线、智慧线、感情线特征...</p>
+                <div class="xxd-loading-progress">
+                    <div class="xxd-progress-bar" id="progress-bar"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第三屏：分析报告 (数据看板美学) -->
+        <section class="xxd-screen" id="screen-report">
+            <div class="xxd-report-container" id="report-content">
+                <div class="xxd-report-header">
+                    <div class="xxd-r-tag">AI ANALYSIS REPORT</div>
+                    <h2 id="r-question" class="xxd-r-question"></h2>
+                </div>
+
+                <div class="xxd-report-conclusion">
+                    <h3>核心结论</h3>
+                    <p id="r-conclusion" class="xxd-r-conclusion-text"></p>
+                    <p id="r-reason" class="xxd-r-reason-text"></p>
+                </div>
+
+                <div class="xxd-evidence-section">
+                    <h3>关键证据链 <span class="xxd-e-count">04</span></h3>
+                    <div id="r-evidences" class="xxd-evidences-list">
+                        <!-- JS 注入证据卡片 -->
+                    </div>
+                </div>
+
+                <div class="xxd-action-guide">
+                    <h3>行动建议</h3>
+                    <ul id="r-advice" class="xxd-advice-list">
+                        <!-- JS 注入建议 -->
+                    </ul>
+                </div>
+            </div>
+
+            <div class="xxd-report-actions">
+                <button id="btn-save-share" class="xxd-main-btn xxd-btn-red">保存专属海报</button>
+                <button id="btn-restart" class="xxd-outline-btn">换个问题</button>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- 弹窗容器 -->
+    <div id="modal-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

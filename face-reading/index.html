@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>面相洞察 - 证据式分析</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8378956189153728"
+         crossorigin="anonymous"></script>
+
+    <script src="../shared/quota.js"></script>
+    <script src="../shared/ad.js"></script>
+    <script src="../shared/share.js"></script>
+</head>
+<body>
+    <div class="xxd-app" id="app-container">
+        
+        <!-- 第一屏：上传与提问 -->
+        <section class="xxd-screen active" id="screen-input">
+            <header class="xxd-header">
+                <a href="../index.html" class="xxd-back-btn">&larr; 返回</a>
+                <h2>面相洞察</h2>
+            </header>
+
+            <div class="xxd-upload-area" id="upload-area">
+                <input type="file" id="image-input" accept="image/*" hidden>
+                <div class="xxd-upload-placeholder" id="upload-placeholder">
+                    <span class="xxd-icon">👤</span>
+                    <p>上传或拍摄清晰正脸照</p>
+                    <span class="xxd-subtext">AI将进行五官十二宫扫描</span>
+                </div>
+                <img id="preview-image" style="display: none;">
+                <div class="xxd-scan-mesh" id="scan-mesh"></div>
+            </div>
+
+            <div class="xxd-question-area">
+                <h3>你想从面相中看什么？</h3>
+                <div class="xxd-quick-questions">
+                    <button class="xxd-q-btn" data-type="health">我的生命力与健康底子如何？</button>
+                    <button class="xxd-q-btn" data-type="wealth">我能不能存下钱？</button>
+                    <button class="xxd-q-btn" data-type="career">我的事业上升空间有多大？</button>
+                    <button class="xxd-q-btn" data-type="love">我的婚姻感情稳定吗？</button>
+                    <button class="xxd-q-btn" data-type="late">我的晚年福泽如何？</button>
+                </div>
+            </div>
+
+            <div class="xxd-action-area">
+                <button id="btn-analyze" class="xxd-main-btn" disabled>获取面相诊断</button>
+                <p class="xxd-quota-tip" id="quota-tip">检查可用次数中...</p>
+            </div>
+        </section>
+
+        <!-- 第二屏：分析加载中 -->
+        <section class="xxd-screen" id="screen-loading">
+            <div class="xxd-loading-container">
+                <div class="xxd-scanner">
+                    <div class="xxd-scanner-line"></div>
+                </div>
+                <h3>十二宫特征提取中</h3>
+                <p id="loading-text">正在锁定财帛宫与疾厄宫特征...</p>
+            </div>
+        </section>
+
+        <!-- 第三屏：分析报告 (SVG治愈系信息图美学) -->
+        <section class="xxd-screen" id="screen-report">
+            <div class="xxd-report-container">
+                <div class="xxd-report-header">
+                    <h2 id="r-question" class="xxd-r-question"></h2>
+                    <p class="xxd-r-subtitle">基于中国传统面相学的证据式分析</p>
+                </div>
+
+                <!-- 面部标注区模拟 -->
+                <div class="xxd-face-map">
+                    <div class="xxd-face-silhouette">
+                        <!-- 模拟几个引线点 -->
+                        <div class="xxd-pin" style="top: 30%; left: 50%;"><span>1</span></div>
+                        <div class="xxd-pin" style="top: 60%; left: 40%;"><span>2</span></div>
+                        <div class="xxd-pin" style="top: 50%; left: 65%;"><span>3</span></div>
+                    </div>
+                </div>
+
+                <div class="xxd-evidence-section">
+                    <div id="r-evidences" class="xxd-evidences-list">
+                        <!-- JS 注入诊断卡片 -->
+                    </div>
+                </div>
+
+                <div class="xxd-conclusion-block">
+                    <h3>综合判定与预警</h3>
+                    <p id="r-conclusion"></p>
+                </div>
+            </div>
+
+            <div class="xxd-report-actions">
+                <button id="btn-save-share" class="xxd-main-btn xxd-btn-blue">生成SVG风海报</button>
+                <button id="btn-restart" class="xxd-outline-btn">测其他问题</button>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- 弹窗容器 -->
+    <div id="modal-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
